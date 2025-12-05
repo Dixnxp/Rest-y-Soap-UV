@@ -1,6 +1,6 @@
 from sqlalchemy import Column, BigInteger
 from sqlalchemy.orm import relationship
-from config.database import Base # Importar la Base compartida
+from config.database import Base 
 
 class ProgramaAcademico(Base):
     __tablename__ = 'PROGRAMAS_ACADEMICOS'

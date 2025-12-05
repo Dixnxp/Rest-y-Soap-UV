@@ -29,11 +29,10 @@ class MatriculaService(ServiceBase):
         # CAPTURAR PRIMERO LA EXCEPCIÓN ESPECÍFICA
         except IntegrityError:
             session.rollback() # Deshace la transacción fallida
-            # Lanza una excepción que Spyne puede entender y mostrar al cliente
             raise ValueError("Error de integridad: El usuario_id o programa_id no existe en la base de datos.")
         except Exception as e:
             session.rollback()
-            raise ValueError(f"Ocurrió un error inesperado: {e}") # Lanza un error más informativo
+            raise ValueError(f"Ocurrió un error inesperado: {e}") 
         finally:
             session.close()
 
@@ -52,7 +51,6 @@ class MatriculaService(ServiceBase):
     def update_matricula_status(ctx, idMatricula, nuevo_estatus):
         session = SessionLocal()
         try:
-            # Validar que el estatus sea uno de los valores permitidos
             if nuevo_estatus.upper() not in EstatusInscripcion.__members__:
                 raise ValueError(f"Estatus '{nuevo_estatus}' no es válido. Use uno de: {list(EstatusInscripcion.__members__.keys())}")
 
@@ -63,8 +61,7 @@ class MatriculaService(ServiceBase):
                 return "Estatus actualizado"
             return "Matricula no encontrada"
         except (ValueError, KeyError):
-            # Si el estatus no es válido, EstatusInscripcion[key] lanzará un KeyError.
-            # Lo capturamos y devolvemos un error claro al cliente.
+
             session.rollback()
             raise ValueError(f"Estatus '{nuevo_estatus}' no es válido.")
         finally:

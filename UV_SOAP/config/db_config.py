@@ -3,6 +3,6 @@
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',
-    'password': '!Embaroaxtellx377',
+    'password': 'S1stemas24',
     'database': 'uv'
 }

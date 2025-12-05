@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UV - Sistema Académico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+
+        .list {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .item {
+            background: #f8f9fa;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        hr {
+            border: 1px solid #eee;
+            margin: 20px 0;
+        }
+
+        .help {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .help h3 {
+            color: #1976D2;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .help ul {
+            margin-left: 20px;
+            color: #333;
+        }
+
+        .help li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎓 Sistema Académico UV</h1>
+
+        <div class="cards">
+            <div class="card">
+                <h2>👨‍🎓 Gestión de Alumnos</h2>
+
+                <div class="help">
+                    <h3>📌 Instrucciones:</h3>
+                    <ul>
+                        <li><strong>➕ Registrar:</strong> Llena TODOS los campos y haz clic en "Registrar"</li>
+                        <li><strong>✏️ Editar:</strong>
+                            <ol style="margin-top: 5px;">
+                                <li>Escribe la MATRÍCULA del alumno a editar</li>
+                                <li>Llena los campos con los NUEVOS datos</li>
+                                <li>Haz clic en "Editar"</li>
+                            </ol>
+                        </li>
+                        <li><strong>📋 Listar:</strong> Muestra todos los alumnos registrados</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label>Matrícula *</label>
+                    <input type="text" id="matricula" placeholder="Ej: S10001234">
+                </div>
+                <div class="form-group">
+                    <label>Nombre *</label>
+                    <input type="text" id="nombre" placeholder="Nombre">
+                </div>
+                <div class="form-group">
+                    <label>Apellido Paterno *</label>
+                    <input type="text" id="apellidoPaterno" placeholder="Apellido Paterno">
+                </div>
+                <div class="form-group">
+                    <label>Apellido Materno</label>
+                    <input type="text" id="apellidoMaterno" placeholder="Apellido Materno (opcional)">
+                </div>
+                <div class="form-group">
+                    <label>Carrera *</label>
+                    <input type="text" id="carrera" placeholder="Ej: Ingeniería en Software">
+                </div>
+                <div class="form-group">
+                    <label>Semestre *</label>
+                    <input type="number" id="semestre" placeholder="1-10">
+                </div>
+
+                <button onclick="registrarAlumno()">➕ Registrar</button>
+                <button onclick="editarAlumno()">✏️ Editar</button>
+                <button onclick="listarAlumnos()">📋 Listar</button>
+
+                <div id="responseAlumno" class="response"></div>
+                <div id="listaAlumnos" class="list"></div>
+            </div>
+
+            <div class="card">
+                <h2>📚 Gestión de Cursos</h2>
+
+                <div class="help">
+                    <h3>📌 Instrucciones:</h3>
+                    <ul>
+                        <li><strong>➕ Registrar:</strong> Llena los campos y haz clic en "Registrar"</li>
+                        <li><strong>🔍 Consultar ID:</strong> Escribe el ID del curso y haz clic en "Consultar ID"
+                            (carga los datos en el formulario)</li>
+                        <li><strong>🗑️ Eliminar Nombre:</strong> Escribe el NOMBRE del curso y haz clic en "Eliminar
+                            Nombre"</li>
+                        <li><strong>🗑️ Eliminar Fecha:</strong> Selecciona la FECHA DE INICIO y haz clic en "Eliminar
+                            Fecha"</li>
+                        <li><strong>📋 Listar:</strong> Muestra todos los cursos con sus IDs</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre del Curso *</label>
+                    <input type="text" id="nombreCurso" placeholder="Ej: Programación Web">
+                </div>
+                <div class="form-group">
+                    <label>Descripción *</label>
+                    <input type="text" id="descripcion" placeholder="Descripción del curso">
+                </div>
+                <div class="form-group">
+                    <label>Fecha Inicio *</label>
+                    <input type="date" id="fechaInicio">
+                </div>
+                <div class="form-group">
+                    <label>Fecha Fin</label>
+                    <input type="date" id="fechaFin">
+                </div>
+                <div class="form-group">
+                    <label>Créditos *</label>
+                    <input type="number" id="creditos" placeholder="1-10">
+                </div>
+
+                <hr>
+
+                <div class="form-group">
+                    <label>🔍 Consultar por ID</label>
+                    <input type="number" id="cursoId" placeholder="ID del curso (ver en la lista)">
+                </div>
+
+                <button onclick="registrarCurso()">➕ Registrar</button>
+                <button onclick="consultarCursoPorId()">🔍 Consultar ID</button>
+                <button onclick="eliminarCursoPorNombre()">🗑️ Eliminar Nombre</button>
+                <button onclick="eliminarCursoPorFecha()">🗑️ Eliminar Fecha</button>
+                <button onclick="listarCursos()">📋 Listar</button>
+
+                <div id="responseCurso" class="response"></div>
+                <div id="listaCursos" class="list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'http://localhost:8080/api';
+
+        async function registrarAlumno() {
+            // Validar campos requeridos
+            if (!document.getElementById('matricula').value ||
+                !document.getElementById('nombre').value ||
+                !document.getElementById('apellidoPaterno').value ||
+                !document.getElementById('carrera').value ||
+                !document.getElementById('semestre').value) {
+                mostrar('responseAlumno', '⚠️ Por favor llena todos los campos obligatorios (*)', 'error');
+                return;
+            }
+
+            const alumno = {
+                matricula: document.getElementById('matricula').value,
+                nombre: document.getElementById('nombre').value,
+                apellidoPaterno: document.getElementById('apellidoPaterno').value,
+                apellidoMaterno: document.getElementById('apellidoMaterno').value || null,
+                carrera: document.getElementById('carrera').value,
+                semestre: parseInt(document.getElementById('semestre').value)
+            };
+
+            try {
+                const res = await fetch(`${API}/alumnos`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(alumno)
+                });
+
+                if (res.ok) {
+                    mostrar('responseAlumno', '✅ Alumno registrado exitosamente', 'success');
+                    limpiarAlumno();
+                    listarAlumnos();
+                } else {
+                    mostrar('responseAlumno', '❌ Error: Matrícula duplicada o datos inválidos', 'error');
+                }
+            } catch (error) {
+                mostrar('responseAlumno', '❌ Error de conexión con el servidor', 'error');
+            }
+        }
+
+        async function editarAlumno() {
+            const matricula = document.getElementById('matricula').value;
+
+            if (!matricula) {
+                mostrar('responseAlumno', '⚠️ Escribe la MATRÍCULA del alumno que quieres editar', 'error');
+                return;
+            }
+
+            if (!document.getElementById('nombre').value ||
+                !document.getElementById('apellidoPaterno').value ||
+                !document.getElementById('carrera').value ||
+                !document.getElementById('semestre').value) {
+                mostrar('responseAlumno', '⚠️ Llena todos los campos con los NUEVOS datos', 'error');
+                return;
+            }
+
+            const alumno = {
+                nombre: document.getElementById('nombre').value,
+                apellidoPaterno: document.getElementById('apellidoPaterno').value,
+                apellidoMaterno: document.getElementById('apellidoMaterno').value || null,
+                carrera: document.getElementById('carrera').value,
+                semestre: parseInt(document.getElementById('semestre').value)
+            };
+
+            try {
+                const res = await fetch(`${API}/alumnos/matricula/${matricula}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(alumno)
+                });
+
+                if (res.ok) {
+                    mostrar('responseAlumno', `✅ Alumno ${matricula} editado exitosamente`, 'success');
+                    limpiarAlumno();
+                    listarAlumnos();
+                } else {
+                    mostrar('responseAlumno', '❌ Alumno no encontrado. Verifica la matrícula', 'error');
+                }
+            } catch (error) {
+                mostrar('responseAlumno', '❌ Error de conexión', 'error');
+            }
+        }
+
+        async function listarAlumnos() {
+            try {
+                const res = await fetch(`${API}/alumnos`);
+                const alumnos = await res.json();
+
+                const lista = document.getElementById('listaAlumnos');
+                if (alumnos.length === 0) {
+                    lista.innerHTML = '<div class="item">No hay alumnos registrados</div>';
+                    return;
+                }
+
+                lista.innerHTML = alumnos.map(a => `
+                    <div class="item">
+                        <strong>${a.matricula}</strong> - ${a.nombre} ${a.apellidoPaterno} ${a.apellidoMaterno || ''}<br>
+                        <small>Carrera: ${a.carrera} | Semestre: ${a.semestre}</small>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function consultarCursoPorId() {
+            const id = document.getElementById('cursoId').value;
+
+            if (!id) {
+                mostrar('responseCurso', '⚠️ Escribe el ID del curso que quieres consultar', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/cursos/${id}`);
+
+                if (res.ok) {
+                    const curso = await res.json();
+                    document.getElementById('nombreCurso').value = curso.nombre;
+                    document.getElementById('descripcion').value = curso.descripcion;
+                    document.getElementById('fechaInicio').value = curso.fechaInicio;
+                    document.getElementById('fechaFin').value = curso.fechaFin || '';
+                    document.getElementById('creditos').value = curso.creditos;
+                    mostrar('responseCurso', `✅ Curso encontrado: ${curso.nombre}`, 'success');
+                } else {
+                    mostrar('responseCurso', '❌ Curso no encontrado. Verifica el ID', 'error');
+                }
+            } catch (error) {
+                mostrar('responseCurso', '❌ Error de conexión', 'error');
+            }
+        }
+
+        async function registrarCurso() {
+            if (!document.getElementById('nombreCurso').value ||
+                !document.getElementById('descripcion').value ||
+                !document.getElementById('fechaInicio').value ||
+                !document.getElementById('creditos').value) {
+                mostrar('responseCurso', '⚠️ Llena todos los campos obligatorios (*)', 'error');
+                return;
+            }
+
+            const curso = {
+                nombre: document.getElementById('nombreCurso').value,
+                descripcion: document.getElementById('descripcion').value,
+                fechaInicio: document.getElementById('fechaInicio').value,
+                fechaFin: document.getElementById('fechaFin').value || null,
+                creditos: parseInt(document.getElementById('creditos').value)
+            };
+
+            try {
+                const res = await fetch(`${API}/cursos`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(curso)
+                });
+
+                if (res.ok) {
+                    mostrar('responseCurso', '✅ Curso registrado exitosamente', 'success');
+                    limpiarCurso();
+                    listarCursos();
+                } else {
+                    mostrar('responseCurso', '❌ Error al registrar el curso', 'error');
+                }
+            } catch (error) {
+                mostrar('responseCurso', '❌ Error de conexión', 'error');
+            }
+        }
+
+        async function eliminarCursoPorNombre() {
+            const nombre = document.getElementById('nombreCurso').value;
+
+            if (!nombre) {
+                mostrar('responseCurso', '⚠️ Escribe el NOMBRE del curso que quieres eliminar', 'error');
+                return;
+            }
+
+            if (!confirm(`¿Seguro que quieres eliminar el curso "${nombre}"?`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/cursos?nombre=${encodeURIComponent(nombre)}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    mostrar('responseCurso', `✅ Curso "${nombre}" eliminado`, 'success');
+                    limpiarCurso();
+                    listarCursos();
+                } else {
+                    mostrar('responseCurso', '❌ Curso no encontrado', 'error');
+                }
+            } catch (error) {
+                mostrar('responseCurso', '❌ Error de conexión', 'error');
+            }
+        }
+
+        async function eliminarCursoPorFecha() {
+            const fecha = document.getElementById('fechaInicio').value;
+
+            if (!fecha) {
+                mostrar('responseCurso', '⚠️ Selecciona la FECHA DE INICIO del curso que quieres eliminar', 'error');
+                return;
+            }
+
+            if (!confirm(`¿Seguro que quieres eliminar cursos con fecha de inicio ${fecha}?`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/cursos?fecha=${fecha}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    mostrar('responseCurso', `✅ Cursos con fecha ${fecha} eliminados`, 'success');
+                    limpiarCurso();
+                    listarCursos();
+                } else {
+                    mostrar('responseCurso', '❌ No se encontraron cursos con esa fecha', 'error');
+                }
+            } catch (error) {
+                mostrar('responseCurso', '❌ Error de conexión', 'error');
+            }
+        }
+
+        async function listarCursos() {
+            try {
+                const res = await fetch(`${API}/cursos`);
+                const cursos = await res.json();
+
+                const lista = document.getElementById('listaCursos');
+                if (cursos.length === 0) {
+                    lista.innerHTML = '<div class="item">No hay cursos registrados</div>';
+                    return;
+                }
+
+                lista.innerHTML = cursos.map(c => `
+                    <div class="item">
+                        <strong>ID: ${c.id}</strong> - ${c.nombre} (${c.creditos} créditos)<br>
+                        <small>${c.descripcion} | ${c.fechaInicio} a ${c.fechaFin || 'N/A'}</small>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function mostrar(id, msg, tipo) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.className = `response ${tipo}`;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 7000);
+        }
+
+        function limpiarAlumno() {
+            document.getElementById('matricula').value = '';
+            document.getElementById('nombre').value = '';
+            document.getElementById('apellidoPaterno').value = '';
+            document.getElementById('apellidoMaterno').value = '';
+            document.getElementById('carrera').value = '';
+            document.getElementById('semestre').value = '';
+        }
+
+        function limpiarCurso() {
+            document.getElementById('nombreCurso').value = '';
+            document.getElementById('descripcion').value = '';
+            document.getElementById('fechaInicio').value = '';
+            document.getElementById('fechaFin').value = '';
+            document.getElementById('creditos').value = '';
+            document.getElementById('cursoId').value = '';
+        }
+
+        window.onload = () => {
+            listarAlumnos();
+            listarCursos();
+        };
+    </script>
+</body>
+
+</html>
